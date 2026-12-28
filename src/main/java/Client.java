@@ -20,14 +20,14 @@ public class Client {
             startWriting();
 
         }catch(Exception e){
-            e.printStackTrace();
+            //e.printStackTrace();
         }
     }
     public void startWriting(){
         // thread-> takes data from server and send to client
         Runnable r2 = ()->{
             try {
-                while (true) {
+                while (!socket.isClosed()) {
                     BufferedReader br1 = new BufferedReader(new InputStreamReader(System.in));
                     String content = br1.readLine();
                     if(content.equals("exit")){
@@ -38,7 +38,8 @@ public class Client {
                     out.flush();
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+               // e.printStackTrace();
+                System.out.println("Connection closed");
             }
         };
         new Thread(r2).start();
@@ -59,7 +60,8 @@ public class Client {
                     System.out.println("Server: " + msg);
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                //e.printStackTrace();
+                System.out.println("Connection closed");
             }
         };
         new Thread(r1).start();

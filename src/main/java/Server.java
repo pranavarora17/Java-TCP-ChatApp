@@ -22,7 +22,8 @@ public class Server {
             startReading();
             startWriting();
         } catch (Exception e) {
-            e.printStackTrace();
+           // e.printStackTrace();
+            System.out.println("Connection closed");
         }
     }
     public void startReading(){
@@ -30,7 +31,7 @@ public class Server {
         Runnable r1 = ()->{
             System.out.println("reader started...");
             try {
-                while (true) {
+                while (!socket.isClosed()) {
                         String msg = br.readLine();
                         if (msg.equals("exit")) {
                             System.out.println("Client terminated the chat");
@@ -40,7 +41,8 @@ public class Server {
                         System.out.println("Client: " + msg);
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+               // e.printStackTrace();
+                System.out.println("Connection closed");
             }
         };
         new Thread(r1).start();
